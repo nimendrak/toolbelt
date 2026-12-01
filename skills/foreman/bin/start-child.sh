@@ -1,24 +1,7 @@
 #!/usr/bin/env bash
-# start-child.sh <TICKET> <role> [--model <bedrock-model-id>]
-#
-# Lives in ~/.claude/skills/foreman/bin/ (the foreman skill). Feature state lives under
-# $FOREMAN_ROOT (default ~/Razer-AI/sre/raid): features/<TICKET>/, .claude/settings.local.json.
-#
-# Start a feature's child as an Orca worker running Claude on Bedrock (Sonnet), from the
-# orchestrator session (Orca wakes that session when the worker reports).
-#   - finds the role's worktree in CONTRACT.md (Split) and its brief-<role>.md
-#   - refuses a brief whose "This round" / "Done when" are still placeholders
-#   - checks the Bedrock SSO session (cbd would otherwise sit at a login prompt)
-#   - makes sure Orca shows the worktree (main clone registered, external worktrees shown)
-#   - opens an Orca terminal in the worktree running `cbd --model <model>`
-#   - hands it the brief as an Orca task (worker-start --terminal) in the feature's Run
-# Model: newest us.anthropic.claude-sonnet-* on Bedrock, unless --model is given.
-# State: features/<TICKET>/.orca/run (the Run) and .orca/<role>.env (task, dispatch,
-# terminal), read by stop-child.sh and by the orchestrator for `orchestration send`.
-# Exits non-zero without retrying on any failure; worker-start failures leave the terminal.
 set -euo pipefail
 
-ROOT="${FOREMAN_ROOT:-$HOME/Razer-AI/sre/raid}"  # features/, CLAUDE.md, .claude/settings.local.json
+ROOT="${FOREMAN_ROOT:-$HOME/Razer-AI/sre/raid}"
 ORCA="${ORCA_CLI_COMMAND:-orca}"
 PROFILE="${BEDROCK_PROFILE:-bedrock}"
 usage="usage: start-child.sh <TICKET> <role> [--model <bedrock-model-id>]"
@@ -39,8 +22,6 @@ brief="$feature/brief-$role.md"
 [[ -f "$brief" ]] || die "no $brief; run new-child.sh first"
 grep -q '<!-- orchestrator:' "$brief" && die "fill in 'This round' and 'Done when' in $brief first"
 
-# Worktree from the role's Split row: | role | repo | `path` | `branch` | owns |
-# Only rows under "## Split" with a backticked path count (a STATUS-shaped row there doesn't).
 wt_rel="$(awk -F'|' -v r="$role" '/^## /{split_=($0 ~ /^## Split/)}
   split_ && $2 ~ "^ *"r" *$" && $4 ~ /`/ {gsub(/[ `]/, "", $4); print $4; exit}' "$contract")"
 [[ -n "$wt_rel" ]] || die "no '$role' row in the Split table of $contract"
@@ -79,7 +60,6 @@ print(best[1] if best else "")')"
   [[ -n "$model" ]] || die "could not find a us.anthropic.claude-sonnet-* profile on Bedrock; pass --model"
 fi
 
-# Orca only manages worktrees of registered repos, and hides external ones unless shown.
 main="$(dirname "$(git -C "$wt" rev-parse --path-format=absolute --git-common-dir)")"
 "$ORCA" repo show --repo "path:$main" --json >/dev/null 2>&1 \
   || "$ORCA" repo add --path "$main" --json >/dev/null || die "orca repo add $main failed"

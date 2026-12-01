@@ -1,16 +1,8 @@
 #!/usr/bin/env bash
-# new-feature.sh <TICKET> "<title>"
-#
-# Lives in ~/.claude/skills/foreman/bin/ (the foreman skill). Feature state lives under
-# $FOREMAN_ROOT (default ~/Razer-AI/sre/raid): features/<TICKET>/, .claude/settings.local.json.
-#
-# Scaffold sre/raid/features/<TICKET>/ with CONTRACT.md from the skill's template.
-# Works for any ticket key (RAID-, AVA-, QAC-, …) and any set of repos. Add the repos
-# afterwards with new-child.sh, one per repo. Prints the feature dir on stdout.
 set -euo pipefail
 
-SKILL="$(cd -P "$(dirname "$0")/.." && pwd)"     # foreman skill folder: templates/
-ROOT="${FOREMAN_ROOT:-$HOME/Razer-AI/sre/raid}"  # features/, CLAUDE.md, .claude/settings.local.json
+SKILL="$(cd -P "$(dirname "$0")/.." && pwd)"
+ROOT="${FOREMAN_ROOT:-$HOME/Razer-AI/sre/raid}"
 ticket="${1:?usage: new-feature.sh <TICKET> \"<title>\"}"
 title="${2:?usage: new-feature.sh <TICKET> \"<title>\"}"
 [[ "$ticket" =~ ^[A-Z][A-Z0-9]+-[0-9]+$ ]] || { echo "xx '$ticket' doesn't look like a Jira key" >&2; exit 2; }

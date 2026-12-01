@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Symlink every skill in ./skills into ~/.claude/skills.
-# Idempotent: links missing skills, prunes dangling links that point back
-# into this repo, and never overwrites a real dir or a foreign symlink.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -27,7 +24,6 @@ for dir in "$SRC"/*/; do
   fi
 done
 
-# Prune links whose skill was removed or renamed in this repo.
 for link in "$DEST"/*; do
   [ -L "$link" ] || continue
   case "$(readlink "$link")" in

@@ -1,26 +1,8 @@
 #!/usr/bin/env bash
-# new-child.sh <TICKET> <role> <repo-dir> [branch]
-#
-# Lives in ~/.claude/skills/foreman/bin/ (the foreman skill). Feature state lives under
-# $FOREMAN_ROOT (default ~/Razer-AI/sre/raid): features/<TICKET>/, .claude/settings.local.json.
-#
-# Add one repo to a feature as a child session. Works with any git repo on disk.
-#   - fetches origin and cuts <branch> from the remote's default branch (never local main)
-#   - puts the worktree inside the repo at <repo>/.worktrees/<branch basename>, where Orca's
-#     sidebar shows it (Orca hides <repo>/.claude/worktrees). A repo outside sre/raid gets
-#     sre/raid/features/<TICKET>/<repo-name> instead, so the child still loads sre/raid/CLAUDE.md
-#   - adds .worktrees/ to the clone's .git/info/exclude (local only, nothing committed)
-#   - links sre/raid/.claude/settings.local.json into it (same permissions and hooks)
-#   - adds the role's rows to CONTRACT.md (Split, STATUS) and writes brief-<role>.md
-# Prints the worktree path on stdout (last line).
-#
-# role:   free-form and short, e.g. be, fe, infra, deploy, chart, engine
-# branch: default feature/<TICKET>-<role>. Pass the repo's own convention when it has one.
-# Run new-feature.sh first. Start the child afterwards with start-child.sh (an Orca worker).
 set -euo pipefail
 
-SKILL="$(cd -P "$(dirname "$0")/.." && pwd)"     # foreman skill folder: templates/
-ROOT="${FOREMAN_ROOT:-$HOME/Razer-AI/sre/raid}"  # features/, CLAUDE.md, .claude/settings.local.json
+SKILL="$(cd -P "$(dirname "$0")/.." && pwd)"
+ROOT="${FOREMAN_ROOT:-$HOME/Razer-AI/sre/raid}"
 usage="usage: new-child.sh <TICKET> <role> <repo-dir> [branch]"
 ticket="${1:?$usage}"; role="${2:?$usage}"; repo="${3:?$usage}"
 branch="${4:-feature/${ticket}-${role}}"
