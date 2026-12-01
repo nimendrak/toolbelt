@@ -11,10 +11,11 @@ one repo each. The rules for both sides are in `sre/raid/CLAUDE.md`. A feature's
 lives in `sre/raid/features/<TICKET>/` (contract, briefs, handoff, `.orca/` state); its
 worktrees live inside each repo at `<repo>/.worktrees/<branch basename>`.
 
-Scripts are in `~/Razer-AI/sre/raid/.claude/bin/` (the hub). They find the hub from their own
-path, so they run from any directory; below, `.claude/bin/…` means that folder. This skill is
-global (`~/.claude/skills/foreman`; the scripts and templates stay in the hub), but the orchestrator session itself should
-start in `~/Razer-AI/sre/raid` so it loads that folder's `CLAUDE.md`.
+The skill is self-contained: scripts in `~/.claude/skills/foreman/bin/`, templates in
+`~/.claude/skills/foreman/templates/`. The scripts run from any directory and keep feature state under
+`$FOREMAN_ROOT` (default `~/Razer-AI/sre/raid`): `features/<TICKET>/`, and the
+`.claude/settings.local.json` every child worktree links to. The orchestrator session itself
+should start in `~/Razer-AI/sre/raid` so it loads that folder's `CLAUDE.md`.
 
 ## How this works with Orca
 
@@ -50,8 +51,8 @@ Where they meet, this skill decides:
    name taken from what it does in this feature: `be`/`fe`, `chart`/`deploy`,
    `infra`/`svc`, `engine`. Propose the split and get a yes. If only one repo changes,
    don't orchestrate: say a single session is enough.
-3. **Scaffold:** `.claude/bin/new-feature.sh <TICKET> "<title>"`.
-4. **Add each repo:** `.claude/bin/new-child.sh <TICKET> <role> <repo-dir> [branch]`. Pass the
+3. **Scaffold:** `~/.claude/skills/foreman/bin/new-feature.sh <TICKET> "<title>"`.
+4. **Add each repo:** `~/.claude/skills/foreman/bin/new-child.sh <TICKET> <role> <repo-dir> [branch]`. Pass the
    repo's main clone wherever it lives (`idp/service-rai-idp`, `rai-deployment`,
    `~/Razer-AI/ava/...`). For the branch, follow the repo's convention: check
    `git -C <repo> branch -r --sort=-committerdate | head`. Use one branch name across the
@@ -68,7 +69,7 @@ Where they meet, this skill decides:
    starts.
 6. **Finish each brief.** Fill in "This round" and "Done when" in every `brief-<role>.md`,
    concretely. `start-child.sh` refuses a brief with placeholders left.
-7. **Start the children:** `.claude/bin/start-child.sh <TICKET> <role>` per role. It checks
+7. **Start the children:** `~/.claude/skills/foreman/bin/start-child.sh <TICKET> <role>` per role. It checks
    the Bedrock session (if it's expired, ask the user to run `awsbd`), shows the worktree in
    Orca, opens the `cbd` terminal and starts the worker in the feature's Run
    (`features/<TICKET>/.orca/run`; the role's dispatch is in `.orca/<role>.env`). Start
