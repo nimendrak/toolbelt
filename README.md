@@ -7,7 +7,7 @@ toolbelt/
 ├── global/AGENTS.md       baseline instructions for every agent on the machine
 ├── skills/                Claude Code skills, one folder each
 │   └── foreman/           orchestrate a feature that spans several repos
-├── scripts/link-skills.sh symlink every skill into ~/.claude/skills
+├── scripts/link-skills.sh symlink every skill into Claude Code and Codex
 ├── .githooks/             run link-skills.sh after commit, merge and checkout
 └── .claude/settings.json  run link-skills.sh after Claude edits a file here
 ```
@@ -36,9 +36,9 @@ ln -s ~/nyk.codes/toolbelt/global/AGENTS.md ~/.config/opencode/AGENTS.md
 
 ## Adding a skill
 
-Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter. Supporting files such as `bin/`, `templates/` or `references/` sit next to it. The skill is linked into `~/.claude/skills` on the next commit, or straight away when Claude creates it from inside this repo. Deleting or renaming a skill removes its old link the same way.
+Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter. Supporting files such as `bin/`, `templates/` or `references/` sit next to it. The skill is linked into `~/.claude/skills` and `~/.codex/skills` on the next commit, or straight away when Claude creates it from inside this repo. Deleting or renaming a skill removes its old link the same way.
 
-`link-skills.sh` never replaces a real folder or a symlink that points somewhere else in `~/.claude/skills`; it prints a `skip` line instead. Set `CLAUDE_SKILLS_DIR` to link somewhere else.
+`link-skills.sh` never replaces a real folder or a symlink that points somewhere else; it prints a `skip` line instead. Set `CLAUDE_SKILLS_DIR` or `CODEX_SKILLS_DIR` to link somewhere else.
 
 ## Skills
 
