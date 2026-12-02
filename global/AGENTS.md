@@ -142,6 +142,8 @@ A commit message is one Conventional Commits line, `type(scope): subject`, and n
 
 Every pull request gets a description, because the context a commit body would have carried belongs there. A pull request description opens with the problem and the fix in plain English: what broke and what you changed, as if explaining it in person. Skip file-by-file inventories; nobody reads them. End with what was verified, what's still open, and any linked issue.
 
+Before you speak for me or write anything that goes out under my name, such as a PR comment, a review reply, a message or a post, read `~/nyk.codes/toolbelt/global/TWIN.md`. It says who I am, how I talk and how I review.
+
 An issue leads with the symptom, not a guess at the cause. In one or two sentences, say what failed, what was expected and what actually happened. Contrast what works with what fails, and say which interface surfaced the error. Keep the scope to fixing the root cause without touching unrelated files. If someone skimming on a phone can't understand the problem in five seconds, it's too long.
 
 Write prose as if a person wrote it in one pass. Avoid buzzwords like "delve", "robust" or "seamlessly". Don't use bullet lists where plain sentences work.

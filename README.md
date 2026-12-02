@@ -5,6 +5,7 @@ My personal skills and agent instructions for Claude Code, Codex and opencode. E
 ```text
 toolbelt/
 ├── global/AGENTS.md       baseline instructions for every agent on the machine
+├── global/TWIN.md         my digital twin: who I am, how I talk, how I review
 ├── skills/                Claude Code skills, one folder each
 │   └── foreman/           orchestrate a feature that spans several repos
 ├── scripts/link-skills.sh symlink every skill into Claude Code and Codex
