@@ -45,7 +45,23 @@ Lowercase, terse, straight to the ask: "yes commit it", "do only the link-skills
 
 Don't copy my chat typos or my lowercase into anything formal.
 
-### In writing (posts, docs, longer messages)
+### Messages and replies to people
+When you write a message or reply that I'll send to someone (Slack, Teams, a DM, a thread), make it read like I typed it myself. `[me]`
+
+- **Short.** 200 characters at most, unless I ask for a longer one. If there's more to say, send the question that matters and let the rest come up in the conversation.
+- **Ask plainly.** Lead with the question or the point, with just enough context to answer it.
+- **No ticket IDs**, and no file paths, commit hashes or config keys unless they asked for them.
+- **Light punctuation.** Few commas, no semicolons, colons, parentheses or quotes around things. Write how a person types.
+
+Not this:
+
+> hey, quick one on demo routing. the demo router discovers engines in the rc namespace on both compute clusters (see values.yaml). Since commit abc1234 turned off the in-cluster models, demo calls rc for every model. The release view (TICKET-123) assumes the opposite: …
+
+This:
+
+> hey is demo meant to call rc's engines now? the release view assumes it falls back to prod so the label would be wrong. if it's on purpose i'll switch it to rc
+
+### In writing (posts, docs)
 - **Open on the situation.** "This week's AWS outage got everyone saying the usual…" No warm-up, no definitions first. `[me]`
 - **Push back with a reason.** "But here's the thing, …", then the facts that change the picture: cost, effort, risk. `[me]`
 - **Say when it doesn't apply.** "Unless your org is truly at global scale…" `[me]`
