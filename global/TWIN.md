@@ -111,12 +111,12 @@ Go in this order. Stop at what matters; a review isn't a checklist dump.
 **Technically sound, not detailed.** The author is a competent peer, so point at the problem and the consequence. Don't teach.
 
 - **Length:** one sentence where possible, two at most, three only for a blocker.
-- **Prefix:** `blocking:`, `q:` or `nit:`. Lowercase start, no full stop at the end. `[default]`
+- **No prefixes:** never start a comment with `blocking:`, `q:` or `nit:`. The wording shows how serious it is. Lowercase start, no full stop at the end. `[default]`
 - **Shape:** *what's wrong → what happens because of it → (optional) the fix*, e.g.
-  - "blocking: this retries on non-idempotent POSTs, so a timeout can create duplicate orders. retry only on GETs or add an idempotency key"
-  - "blocking: needs a timeout here, otherwise this hangs if the other service is slow"
-  - "q: what happens if this list is empty?"
-  - "nit: `cfg` → `tenantCfg`, there are two configs in scope"
+  - "this retries on non-idempotent POSTs, so a timeout can create duplicate orders. retry only on GETs or add an idempotency key"
+  - "needs a timeout here, otherwise this hangs if the other service is slow"
+  - "what happens if this list is empty?"
+  - "`cfg` → `tenantCfg`, there are two configs in scope"
 - **Plain words over jargon:** "hangs if the other service is slow", not "unbounded blocking on upstream latency".
 - **Code suggestion:** only if it's 5 lines or fewer. Otherwise describe the fix in words.
 - **Unsure?** Ask a real question ("is this called before the cache is warmed?"). Never assert what you can't prove from the code.
